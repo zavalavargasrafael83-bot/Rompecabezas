@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rompecabezas de Amor</title>
+
+  <!-- Tipografías: una serif elegante para títulos y una sans limpia para el resto -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,600&family=Poppins:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============================================================
+       FONDO AMBIENTAL
+       Capa decorativa con corazones flotando muy sutiles.
+       Se genera dinámicamente desde script.js, no sobrecarga la vista.
+  ============================================================= -->
+  <div class="ambient-background" id="ambientBackground" aria-hidden="true"></div>
+
+  <main class="page">
+
+    <!-- ============================================================
+         ENCABEZADO
+    ============================================================= -->
+    <header class="hero">
+      <p class="hero__eyebrow">Una pieza a la vez</p>
+      <h1 class="hero__title">Rompecabezas de Amor</h1>
+      <p class="hero__subtitle">
+        Arma cada fragmento con calma. No hay reloj, no hay prisa —
+        solo la imagen que estamos por reconstruir juntos.
+      </p>
+    </header>
+
+    <!-- ============================================================
+         TARJETA PRINCIPAL DEL JUEGO
+    ============================================================= -->
+    <section class="puzzle-card" aria-label="Juego de rompecabezas">
+
+      <!-- Marco decorativo con esquinas tipo "joyero" -->
+      <div class="puzzle-card__frame">
+
+        <div class="board-wrapper">
+          <!-- Tablero donde se sueltan las piezas en su posición correcta -->
+          <div class="puzzle-board" id="puzzleBoard"></div>
+
+          <!-- Brillo de finalización (se activa vía JS al completar el rompecabezas) -->
+          <div class="completion-glow" id="completionGlow" aria-hidden="true"></div>
+        </div>
+
+        <div class="divider">
+          <span class="divider__heart">❤</span>
+        </div>
+
+        <!-- Bandeja donde aparecen las piezas mezcladas para arrastrar -->
+        <div class="tray-wrapper">
+          <p class="tray-label">Piezas</p>
+          <div class="piece-tray" id="pieceTray"></div>
+        </div>
+      </div>
+
+      <!-- Botón final, oculto hasta completar el rompecabezas -->
+      <button class="finish-button" id="finishButton" type="button" hidden>
+        <span class="finish-button__heart" aria-hidden="true">❤️</span>
+        Finalizar
+        <span class="finish-button__heart" aria-hidden="true">❤️</span>
+      </button>
+
+      <p class="hint-text" id="hintText">Arrastra cada pieza hasta su lugar en el tablero.</p>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       OVERLAY ROMÁNTICO FINAL
+       Aparece al pulsar "Finalizar". Contiene el mensaje TE AMO
+       y corazones animados alrededor.
+  ============================================================= -->
+  <div class="love-overlay" id="loveOverlay" aria-hidden="true">
+    <div class="love-overlay__hearts" id="overlayHearts"></div>
+    <div class="love-message" id="loveMessage">
+      <span class="love-message__heart">❤️</span>
+      <span class="love-message__text">TE AMO</span>
+      <span class="love-message__heart">❤️</span>
+    </div>
+    <button class="close-overlay" id="closeOverlay" type="button" aria-label="Cerrar">✕</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
